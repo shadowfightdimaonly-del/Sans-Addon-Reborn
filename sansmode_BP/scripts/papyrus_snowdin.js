@@ -89,10 +89,10 @@ function showPuzzle(st) {
     const o=(i-(q.count-1)/2)*PAD_STEP;
     for (let a=0;a<2;a++) for (let b=0;b<2;b++) {
       const pos={x:ax+fwd.x*4+side.x*o+a, y, z:az+fwd.z*4+side.z*o+b};
-      if (saveAndSet(st.dim,pos,PAD_COLORS[i].block,st)) st.buttons.set(\`\${pos.x},\${pos.y},\${pos.z}\`,i);
+      if (saveAndSet(st.dim,pos,PAD_COLORS[i].block,st)) st.buttons.set(`${pos.x},${pos.y},${pos.z}`,i);
     }
   }
-  const legend=PAD_COLORS.slice(0,q.count).map((c,i) => \`\${c.name} §7= §f\${i+1}\`).join("§7, ");
+  const legend=PAD_COLORS.slice(0,q.count).map((c,i) => `${c.name} §7= §f${i+1}`).join("§7, ");
   for (const viewer of players) {
     msg(viewer,q.key);
     msg(viewer,q.options);
@@ -114,13 +114,13 @@ function tickPuzzle(st,t) {
   for (const p of nearPlayers(st)) {
     if (st.quizPlayer && st.quizPlayer.id!==p.id) continue;
     const l=p.location;
-    const pick=st.buttons.get(\`\${Math.floor(l.x)},\${Math.floor(l.y-0.01)},\${Math.floor(l.z)}\`);
+    const pick=st.buttons.get(`${Math.floor(l.x)},${Math.floor(l.y-0.01)},${Math.floor(l.z)}`);
     const h=st.hold.get(p.id);
     if (pick===undefined) { if (h) st.hold.delete(p.id); continue; }
     if (!h || h.pick!==pick) { st.hold.set(p.id,{pick,since:t}); continue; }
     const left=HOLD_TICKS-(t-h.since);
     if (left<=0) { st.hold.delete(p.id); answer(st,p,pick); return; }
-    safe(() => p.onScreenDisplay.setActionBar(\`\${PAD_COLORS[pick].name} §7— ответ §f\${pick+1}§7. Стой ещё §f\${(left/20).toFixed(1)}§7 с.\`));
+    safe(() => p.onScreenDisplay.setActionBar(`${PAD_COLORS[pick].name} §7— ответ §f${pick+1}§7. Стой ещё §f${(left/20).toFixed(1)}§7 с.`));
   }
 }
 function finishQuiz(st) {
